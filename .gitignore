@@ -1,0 +1,14 @@
+node_modules/
+.local/
+*.env
+.env*
+*.log
+.DS_Store
+.claude/
+*.zip
+*.ics
+*.dmg
+*.exe
+dist/
+out/
+Entegrasyon-talebi.md

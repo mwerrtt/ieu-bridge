@@ -1,0 +1,20 @@
+appId: io.github.mwerrtt.ieubridge
+productName: IEU Bridge
+directories:
+  app: out
+  output: dist
+files:
+  - main.mjs
+  - icon.png
+  - panel.html
+icon: desktop/icon.png
+artifactName: IEU-Bridge-${version}-${os}-${arch}.${ext}
+mac:
+  target: dmg
+  category: public.app-category.education
+  identity: "-"
+win:
+  target: nsis
+nsis:
+  oneClick: true
+  perMachine: false

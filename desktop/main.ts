@@ -56,8 +56,14 @@ async function start(){
   secure(agenda);secure(learn)
   agenda.webContents.on('will-navigate',e=>e.preventDefault())
   const wc=learn.webContents
+  learn.setTitle('İEÜ Bridge · https://learn.ieu.edu.tr')
+  learn.on('page-title-updated',event=>event.preventDefault())
   wc.session.on('will-download',e=>e.preventDefault())
-  wc.on('will-navigate',(e,url)=>{if(new URL(url).origin!==origin)e.preventDefault()})
+  const guard=(event:Electron.Event,url:string)=>{
+    if(new URL(url).origin!==origin)event.preventDefault()
+  }
+  wc.on('will-navigate',guard)
+  wc.on('will-redirect',guard)
   const menu=Menu.buildFromTemplate([
     {label:'Bridge’i göster',click:show},
     {label:'Çıkış yap ve kapat',click:()=>app.quit()}

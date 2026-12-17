@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    tags: ['v*']
     paths-ignore: ['docs/**', 'README.md']
 permissions:
   contents: read
@@ -33,3 +34,26 @@ jobs:
             dist/*.dmg
             dist/*.exe
           if-no-files-found: error
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Bridge-*
+          merge-multiple: true
+          path: installers
+      - name: Publish beta installers
+        working-directory: installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum *.dmg *.exe > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease \
+            --title "İEÜ Bridge $GITHUB_REF_NAME" \
+            --notes "Apple Silicon için DMG, Windows x64 için EXE dosyasını indir. Giriş için kendi EkoID hesabını kullan. Paketler beta sürümüdür, doğrulanmış yayıncı imzası yoktur. İşletim sistemi güvenlik uyarısı gösterebilir. Kurulum ve takvim kullanımı için README dosyasına bak." \
+            *.dmg *.exe SHA256SUMS.txt
